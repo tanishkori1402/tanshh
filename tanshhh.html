@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday My Baby ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{margin:0;background:linear-gradient(135deg,#ffd6e8,#fff0f6);color:#7a1630;overflow-x:hidden}
+.page{min-height:100vh;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+h1,h2{color:#c9184a}
+button{padding:14px 28px;border:none;border-radius:40px;font-size:17px;cursor:pointer;transition:.3s}
+button:hover{transform:scale(1.08)}
+.primary{background:#ff4d6d;color:#fff}
+.secondary{background:#fff;color:#ff4d6d;border:2px solid #ff4d6d}
+.back{margin-top:30px}
+.options{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin-top:30px}
+
+/* 🌈 LIGHTS */
+.lights{position:fixed;inset:0;pointer-events:none;z-index:999}
+.lights span{position:absolute;width:10px;height:10px;border-radius:50%;animation:blink 1.5s infinite alternate}
+@keyframes blink{from{opacity:.3}to{opacity:1}}
+
+/* 🎂 CAKE */
+.cake{width:260px;height:180px;position:relative;margin:40px auto}
+.layer{position:absolute;width:50%;height:55px;border-radius:0 0 30px 30px;box-shadow:0 5px 15px rgba(0,0,0,.25);transition:.8s}
+.top{top:0;background:#ff8fab}
+.mid{top:55px;background:#ffd166}
+.bottom{top:110px;background:#8d5524}
+.half-left{left:0}
+.half-right{right:0}
+.cutL{transform:translateX(-60px)}
+.cutR{transform:translateX(60px)}
+
+.candle{width:12px;height:40px;background:#fff;position:absolute;top:-40px;border-radius:3px}
+.flame{width:14px;height:14px;background:orange;border-radius:50%;position:absolute;top:-14px;left:-2px;animation:flicker .4s infinite}
+@keyframes flicker{50%{transform:scale(1.4)}}
+
+/* 💌 LETTER */
+.envelope{width:380px;cursor:pointer}
+.env-front{background:#ffccd5;border-radius:18px;padding:30px;font-size:22px;font-weight:600}
+.env-back{display:none;background:#fff;border-radius:18px;padding:25px;font-size:16px;line-height:1.7;text-align:left}
+.envelope.open .env-front{display:none}
+.envelope.open .env-back{display:block}
+
+/* 💖 FLIP */
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+.card{width:150px;height:200px;perspective:1000px}
+.card-inner{width:100%;height:100%;transition:.8s;transform-style:preserve-3d}
+.card.flip .card-inner{transform:rotateY(180deg)}
+.front,.backside{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:18px;display:flex;align-items:center;justify-content:center}
+.front{background:#ffe5ec;font-size:28px}
+.backside{background:#fff;transform:rotateY(180deg);color:#ff4d6d;font-weight:600}
+
+/* 🌸💖 RAIN */
+.fall{position:fixed;top:-10px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh)}}
+</style>
+</head>
+
+<body>
+
+<div class="lights" id="lights"></div>
+
+<!-- FRONT -->
+<div id="front" class="page">
+<h1>🎈 Happy Birthday My Baby ❤️ 🎈</h1>
+
+<div class="options" id="options">
+  <button class="primary" onclick="openPage('cakePage')">🎂 Cake Cutting</button>
+  <button class="primary" onclick="openPage('letterPage')">💌 Special Message</button>
+  <button class="primary" onclick="openPage('giftPage')">👀 Aap khud kholke dekhlo</button>
+
+  <!-- 4th option: name you don't want to see -->
+  <button class="secondary" id="noBtn">Mujhe Nahi Dekhna</button>
+</div>
+</div>
+
+<!-- 🎂 CAKE -->
+<div id="cakePage" class="page">
+<h2>🎂 Cake Cutting 🎂</h2>
+
+<div class="cake">
+  <div class="layer top half-left"></div><div class="layer top half-right"></div>
+  <div class="layer mid half-left"></div><div class="layer mid half-right"></div>
+  <div class="layer bottom half-left"></div><div class="layer bottom half-right"></div>
+  <div id="candles"></div>
+</div>
+
+<button class="primary" onclick="addCandle()">Add Candles</button>
+<button class="primary" onclick="blow()">Blow</button>
+<button class="primary" onclick="cutCake()">Cut Cake</button>
+
+<h1 id="cakeMsg" style="display:none">🎉 HAPPY BIRTHDAY MY BABY ❤️ 🎉</h1>
+<button class="secondary back" onclick="openPage('front')">⬅ Back</button>
+</div>
+
+<!-- 💌 LETTER -->
+<div id="letterPage" class="page">
+<h2>💌 Special Message For You My Love ❤️</h2>
+
+<div class="envelope" onclick="this.classList.add('open');rain('🌸')">
+  <div class="env-front">Click to open 💖</div>
+  <div class="env-back">
+    I love you first of all because I can truly be myself around you and with you I feel safe enough to come out of my shell, which is really hard for me because I don’t usually show my genuine emotions.<br><br>
+    timro saath ma ma afnai jasto feel garchu, bina dar, bina jhijhak.<br><br>
+    Every time we’re together even if we’re just hanging out I feel butterflies in my stomach and I can’t stop smiling, timro presence le nai mero din bright banaidincha.<br><br>
+    You’ve shown me what true love really is you’re perfect just the way you are kind compassionate a little clumsy and childish sometimes and I love that because it shows how much you trust me ra timro yo side dekhn paunu nai mero lagi ek blessing ho.<br><br>
+    And lastly I want you to know that when I look deep into your eyes I don’t just see you ma timro aankha ma hami sangai ko ek sundar bhavishya dekchu and that’s why I love you endlessly my babyy...<br><br>
+    <b>HAPPY BIRTHDAY MERA BACCHA &lt;3</b>
+  </div>
+</div>
+
+<button class="secondary back" onclick="openPage('front')">⬅ Back</button>
+</div>
+
+<!-- 💖 GIFTS -->
+<div id="giftPage" class="page">
+<h2>💖 For My Baby 💖</h2>
+
+<div class="grid">
+  <div class="card" onclick="flip(this)"><div class="card-inner"><div class="front">💗</div><div class="backside">I</div></div></div>
+  <div class="card" onclick="flip(this)"><div class="card-inner"><div class="front">💗</div><div class="backside">LOVEEEE</div></div></div>
+  <div class="card" onclick="flip(this)"><div class="card-inner"><div class="front">💗</div><div class="backside">YOUUUUU</div></div></div>
+  <div class="card" onclick="flip(this)"><div class="card-inner"><div class="front">💗</div><div class="backside">SOOOOO</div></div></div>
+  <div class="card" onclick="flip(this)"><div class="card-inner"><div class="front">💗</div><div class="backside">MUCHHHH</div></div></div>
+  <div class="card" onclick="flip(this)"><div class="card-inner"><div class="front">💗</div><div class="backside">MYYYY</div></div></div>
+  <div class="card" onclick="flip(this)"><div class="card-inner"><div class="front">💗</div><div class="backside">BABYYYY &lt;3</div></div></div>
+</div>
+
+<button class="secondary back" onclick="openPage('front')">⬅ Back</button>
+</div>
+
+<script>
+function openPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.style.display='none');
+ document.getElementById(id).style.display='flex';
+}
+
+/* lights */
+const lights=document.getElementById('lights');
+['top','bottom','left','right'].forEach(side=>{
+ for(let i=0;i<30;i++){
+  const s=document.createElement('span');
+  s.style.background=['red','yellow','blue','green','pink'][Math.floor(Math.random()*5)];
+  if(side==='top'||side==='bottom'){s.style.left=i*3.3+'%';s.style[side]='5px'}
+  else{s.style.top=i*3.3+'%';s.style[side]='5px'}
+  lights.appendChild(s);
+ }
+});
+
+/* cake */
+let c=0;const pos=[60,100,130,160,200];
+function addCandle(){
+ if(c<5){
+  const d=document.createElement('div');
+  d.className='candle';
+  d.style.left=pos[c]+'px';
+  d.innerHTML='<div class="flame"></div>';
+  document.getElementById('candles').appendChild(d);
+  c++;
+ }
+}
+function blow(){document.querySelectorAll('.flame').forEach(f=>f.remove())}
+function cutCake(){
+ document.querySelectorAll('.half-left').forEach(e=>e.classList.add('cutL'));
+ document.querySelectorAll('.half-right').forEach(e=>e.classList.add('cutR'));
+ document.getElementById('cakeMsg').style.display='block';
+ rain('🎉');
+}
+
+/* rain + flip */
+function flip(card){card.classList.toggle('flip');rain('💖')}
+function rain(sym){
+ for(let i=0;i<25;i++){
+  const e=document.createElement('div');
+  e.className='fall';
+  e.innerHTML=sym;
+  e.style.left=Math.random()*100+'vw';
+  e.style.fontSize=18+Math.random()*18+'px';
+  e.style.animationDuration=3+Math.random()*2+'s';
+  document.body.appendChild(e);
+  setTimeout(()=>e.remove(),5000);
+ }
+}
+
+/* no button shuffle */
+const noBtn=document.getElementById('noBtn');
+const options=document.getElementById('options');
+noBtn.onclick=()=>{
+ [...options.children].sort(()=>Math.random()-.5).forEach(b=>options.appendChild(b));
+};
+
+openPage('front');
+</script>
+
+</body>
+</html>
